@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512">
+ <defs>
+  <radialGradient id="night" cx=".35" cy="0" r="1"><stop stop-color="#29233d"/><stop offset="1" stop-color="#050409"/></radialGradient>
+  <linearGradient id="stone" x2=".7" y2="1"><stop stop-color="#f2edff"/><stop offset="1" stop-color="#a18afc"/></linearGradient>
+ </defs>
+ <path fill="url(#night)" d="M0 0H128V128H0Z"/>
+ <path fill="none" stroke="url(#stone)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M24 43 64 24 104 43V48H24Z M35 60V86 M54 60V86 M74 60V86 M93 60V86 M29 96H99 M23 106H105"/>
+</svg>
