@@ -1,0 +1,74 @@
+
+/* 0.8 · Keep the full home indicator inset outside the four hit targets. */
+@media(max-width:900px) and (orientation:portrait), (max-width:559px){
+ #root .shell.temple-four{
+  --dock-height:calc(68px + env(safe-area-inset-bottom,0px));
+  padding-bottom:var(--dock-height)
+ }
+ #root[data-keyboard] .shell.temple-four{padding-bottom:0}
+ #root .temple-four .top nav{
+  height:var(--dock-height);gap:2px;box-sizing:border-box;
+  padding:6px max(6px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));
+  background:color-mix(in srgb,var(--card) 68%,var(--bg));
+  border-top:1px solid var(--line);box-shadow:0 -6px 24px #0001;
+  touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none
+ }
+ #root .temple-four .top nav button{
+  position:relative;isolation:isolate;height:100%;min-height:48px;gap:4px;
+  font-size:clamp(10px,2.88vw,12px);line-height:1.15;font-weight:550;
+  border-radius:16px;background:none;color:var(--muted);box-shadow:none
+ }
+ #root .temple-four .top nav button svg{display:block;width:22px;height:22px}
+ #root .temple-four .top nav button:is([aria-current],[data-preview]){color:var(--ink);font-weight:650}
+ #root .temple-four .top nav button .space-marker{
+  inset:0;z-index:-1;height:auto;border-radius:inherit;
+  background:color-mix(in srgb,var(--seal) 12%,transparent);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--seal) 16%,transparent)
+ }
+ #root .temple-four .top nav button[data-preview]{background:color-mix(in srgb,var(--seal) 20%,transparent)}
+ #root .temple-four .top nav button:is([aria-current],[data-preview]) svg{color:var(--seal)}
+ .temple-four .toast{bottom:calc(var(--dock-height) + 10px)}
+}
+@media(max-width:660px) and (orientation:portrait){
+ .temple-four .top{padding-inline:8px;gap:3px}
+ #root .temple-four .top :is(.palette,.compass-trigger,.profile-btn,.brand){
+  min-width:44px;min-height:44px;justify-content:center
+ }
+ .temple-four .th-home .th-card,.temple-four .san-columns section{
+  padding:16px;border-radius:20px;box-shadow:inset 0 0 0 1px var(--line)
+ }
+ .temple-four .th-home .th-card+.th-card{margin-top:14px}
+ .temple-four .th-home .th-filters{
+  gap:4px;scroll-snap-type:x proximity;overflow-x:auto;overscroll-behavior-x:contain
+ }
+ .temple-four .th-home .th-filters button{
+  min-height:44px;padding-inline:12px;font-size:12px;scroll-snap-align:center
+ }
+ .temple-four .th-home .th-search:focus-within,.temple-four .or-ask:focus-within{
+  box-shadow:0 0 0 2px var(--seal)
+ }
+ .temple-four .th-home button.th-example{
+  min-height:54px;padding:10px 12px;border-radius:14px;font-size:13px;
+  background:var(--card);border:1px solid var(--line);overflow-wrap:anywhere
+ }
+ .temple-four .th-home .vt-links{gap:6px;flex-wrap:wrap}
+ .temple-four :is(.vt-links,.or-actions,.or-tools,.or-watch,.ag-actions,.ag-flow,.ag-replay) button{min-height:44px}
+ .temple-four .ag-root .ag-bar button,.temple-four .bp-page .bp-toolbar button{
+  min-height:44px;min-width:44px;scroll-snap-align:center;flex-shrink:0
+ }
+ .temple-four .ag-root .ag-bar,.temple-four .bp-page .bp-toolbar{scroll-snap-type:x proximity}
+ .temple-four .san-columns p{font-size:14px;line-height:1.5}
+ .temple-four .san-columns label{font-size:14px;flex-wrap:wrap}
+ .temple-four .san-columns input{max-width:100%}
+ .temple-four .san-result b,.temple-four .ag-band{font-variant-numeric:tabular-nums}
+}
+@media(pointer:coarse){
+ .temple-four button{-webkit-tap-highlight-color:transparent}
+ .temple-four button:enabled:active{opacity:.76}
+}
+@media(pointer:coarse) and (prefers-reduced-motion:no-preference){
+ .temple-four :is(.top nav,.th-filters,.ag-tape,.th-suggestions,.bp-toolbar) button{
+  transition:scale .16s ease-out,background-color .16s,color .16s
+ }
+ .temple-four :is(.top nav,.th-filters,.ag-tape,.th-suggestions,.bp-toolbar) button:enabled:active{scale:.96}
+}
