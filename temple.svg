@@ -1,8 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
- <rect width="40" height="40" rx="8" fill="#101010"/>
- <g transform="translate(4 4)" fill="#f3d09a">
-  <path d="M2 12 16 2l14 10h-6L16 6.4 8 12Z"/>
-  <path d="M5 14h6L9 26l-4 3zm22 0h-6l2 12 4 3z"/>
-  <path d="M13 12l3-2.2 3 2.2-1.6 10h-2.8zM16 24l2.7 2.7-2.7 2.7-2.7-2.7z"/>
+ <defs><linearGradient id="foil" x2=".28" y2="1"><stop stop-color="#fff3cd"/><stop offset=".46" stop-color="#f6c580"/><stop offset="1" stop-color="#de8750"/></linearGradient></defs>
+ <rect width="40" height="40" rx="9" fill="#101315"/>
+ <g transform="translate(4 4)" fill="url(#foil)">
+  <path d="M1 5 16 1 31 5 27.5 9 16 6 4.5 9Z M3 11 11 9 11 13 6 14ZM29 11 21 9 21 13 26 14Z M12.8 8.6 16 7.8 19.2 8.6 17.7 22 16 23.5 14.3 22ZM16 25 19.5 28 16 31 12.5 28Z"/>
  </g>
 </svg>
